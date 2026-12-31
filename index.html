@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andrzej Gospodarzec</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#060607">
 <meta name="description" content="Andrzej Gospodarzec studies electrical and computer engineering at NYU Tandon.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Direction: an exhibition hall at night. One serif in champagne for names and headings, one quiet sans for everything you read,
@@ -45,7 +47,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
 
 .top { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 8px 36px; padding-block: calc(env(safe-area-inset-top, 0px) + 20px) 18px; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); pointer-events: none; }
 .top > * { pointer-events: auto; }
-.plain { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font-size: .92rem; color: var(--soft); transition: color .3s; }
+.plain { white-space: nowrap; background: none; border: 0; padding: 0; min-height: 44px; font-size: .92rem; color: var(--soft); transition: color .3s, scale .16s var(--ease); }
 .plain:hover { color: var(--fg); }
 .mark { margin-right: auto; font: 400 1.5rem/1 var(--serif); color: var(--gold); opacity: 0; transition: opacity .6s; }
 .at .mark { opacity: 1; }
@@ -56,9 +58,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
 .home > * { pointer-events: auto; }
 .lead { max-width: 25em; font: 400 clamp(1.32rem, 1.85vw, 1.75rem)/1.26 var(--serif); text-wrap: pretty; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; }
-.solid { min-height: 48px; padding: 0 26px; border: 1px solid #e7d6b3; border-radius: 2px; background: #efe5d0; color: #14110b; font-weight: 450; font-size: .95rem; white-space: nowrap; transition: background .4s, color .4s, border-color .4s; }
+.solid { min-height: 48px; padding: 0 26px; border: 1px solid #e7d6b3; border-radius: 2px; background: #efe5d0; color: #14110b; font-weight: 450; font-size: .95rem; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, scale .16s var(--ease); }
+.solid:active, .under:active, .arrow:active, .plain:active { scale: .97; }
 .solid:hover { background: transparent; color: #f3e6cb; border-color: var(--gold); }
-.under { background: none; border: 0; padding: 0; min-height: 48px; font-size: .95rem; white-space: nowrap; background: linear-gradient(var(--gold), var(--gold)) 0 calc(50% + 14px) / 100% 1px no-repeat; transition: background-size .5s var(--ease); }
+.under { background: none; border: 0; padding: 0; min-height: 48px; font-size: .95rem; white-space: nowrap; background: linear-gradient(var(--gold), var(--gold)) 0 calc(50% + 14px) / 100% 1px no-repeat; transition: background-size .5s var(--ease), scale .16s var(--ease); }
 .under:hover { background-size: 0 1px; background-position: 100% calc(50% + 14px); }
 
 .panel { position: fixed; z-index: 3; left: max(var(--gut), env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); width: min(420px, 34vw); max-height: calc(100vh - 176px); max-height: calc(100svh - 176px); overflow-y: auto; display: grid; gap: 22px; padding: 4px; scrollbar-width: thin; }
@@ -95,7 +98,7 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.2); }
 #dock button { background: none; border: 0; padding: 0; min-height: 48px; white-space: nowrap; color: var(--dim); font-size: .92rem; transition: color .35s; }
 #dock button:hover { color: var(--fg); }
 #dock button[aria-current] { color: var(--gold); }
-.arrow { width: 48px; height: 48px; border: 0; background: none; display: grid; place-items: center; flex: none; color: var(--soft); transition: color .3s; }
+.arrow { width: 48px; height: 48px; border: 0; background: none; display: grid; place-items: center; flex: none; color: var(--soft); transition: color .3s, scale .16s var(--ease); }
 .arrow:hover { color: var(--gold); }
 .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.1; }
 
@@ -877,13 +880,14 @@ const PHOTOS = { "about": "", "trash-can": "", "bullet-train": "", "internship":
     const s = ST[q - 1], fw = t ? .9 : .52, fh = t ? .33 : .62, k = 2 * Math.tan(34 * PI / 360), dist = Math.max(s.h / (k * fh), s.w / (k * (W / H) * fw), 1.8) * (1 - Math.abs(d) * .1) * (s.zoom || 1), a = s.base + s.yaw + az + d * .55, e = clamp(s.el + el - d * .05, .03, .9);
     out.f = 34; out.L.copy(s.pos); out.L.y = s.pos.y + s.cy + (s.cyo || 0); out.P.set(out.L.x + Math.sin(a) * Math.cos(e) * dist, out.L.y + Math.sin(e) * dist, out.L.z + Math.cos(a) * Math.cos(e) * dist); out.o = t ? [0, .25] : [-.18, .01];
   }
+  const lampC = lin(0xfff3e0);
   function place(dt) {
-    const k = Math.min(1, dt * 6); az += (azT - az) * k; el += (elT - el) * k; mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 2.5); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 2.5);
+    const k = 1 - Math.exp(-dt * 6); az += (azT - az) * k; el += (elT - el) * k; mouse.sx += (mouse.x - mouse.sx) * Math.min(1, dt * 2.5); mouse.sy += (mouse.y - mouse.sy) * Math.min(1, dt * 2.5);
     const i = Math.min(LAST - 1, Math.floor(p)), u = p - i, e = reduced ? (u < .5 ? 0 : 1) : ease(clamp((u - .2) / .6, 0, 1)); stop(i, reduced ? 0 : u, A); stop(i + 1, reduced ? 0 : u - 1, B);
     const arc = Math.sin(e * PI); P.lerpVectors(A.P, B.P, e); L.lerpVectors(A.L, B.L, e); P.y += arc * .4; P.z += arc * 1.5;
     if (moving) { P.x += mouse.sx * .16; P.y += mouse.sy * .09; }
     cam.fov = mix(A.f, B.f, e) + arc * 5; cam.position.copy(P); cam.lookAt(L); cam.rotateZ((B.P.x - A.P.x) * Math.sin(e * PI * 2) * -.004); cam.setViewOffset(W, H, mix(A.o[0], B.o[0], e) * W, mix(A.o[1], B.o[1], e) * H, W, H);
-    ST.forEach((s, q) => { const w = clamp(1.25 - Math.abs(p - q - 1) * 1.7, 0, 1); s.near += (w - s.near) * Math.min(1, dt * 4); s.lampM.color.copy(lin(0xfff3e0)).multiplyScalar(.02 + s.near * 1.1); s.lamp.visible = s.near > .02; s.cone.material.uniforms.k.value = s.near; s.cone.visible = s.near > .02; });
+    ST.forEach((s, q) => { const w = clamp(1.25 - Math.abs(p - q - 1) * 1.7, 0, 1); s.near += (w - s.near) * Math.min(1, dt * 4); s.lampM.color.copy(lampC).multiplyScalar(.02 + s.near * 1.1); s.lamp.visible = s.near > .02; s.cone.material.uniforms.k.value = s.near; s.cone.visible = s.near > .02; });
     const nv = clamp(1 - (p - .1) / .75, 0, 1), far = clamp((p - LAST + .75) / .6, 0, 1); nameG.visible = Math.max(nv, far) > .01;
   }
   function size() {
@@ -935,14 +939,18 @@ const PHOTOS = { "about": "", "trash-can": "", "bullet-train": "", "internship":
   const onName = () => { if (active !== 0 || !letters.length) return false; nameBox.setFromObject(nameG); nameBox.min.y += .15; return !!ray.ray.intersectBox(nameBox, nv3); };
   gl.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, a: azT, l: elT, m: 0, t: e.pointerType }; try { gl.setPointerCapture(e.pointerId); } catch (x) { /* gone */ } });
   addEventListener("pointermove", e => { mouse.x = e.clientX / W * 2 - 1; mouse.y = 1 - e.clientY / H * 2; }, { passive: true });
+  let moved = null;
   gl.addEventListener("pointermove", e => {
     if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.m = Math.max(drag.m, Math.hypot(dx, dy)); azT = clamp(drag.a - dx * (active === 0 ? .0032 : .006), -1.15, 1.15); if (drag.t === "mouse") elT = clamp(drag.l + dy * .004, -.16, .6); }
-    const i = cast(e); overName = i < 0 && onName(); hover = active === 0 ? i : (i + 1 === active ? i : -1); gl.style.cursor = hover >= 0 || overName ? "pointer" : "grab";
+    moved = e;
+  });
+  function hoverCheck() {   /* once per frame, however often the mouse reports */
+    if (!moved) return; const e = moved; moved = null; const i = cast(e); overName = i < 0 && onName(); hover = active === 0 ? i : (i + 1 === active ? i : -1); gl.style.cursor = hover >= 0 || overName ? "pointer" : "grab";
     if (e.pointerType === "mouse") setShort(overName || pinned);
     if ((active === 0 || active > N_ST) && i >= 0 && e.pointerType === "mouse") { gl.style.cursor = "pointer"; if (tagAt !== i) { tagAt = i; tag.hidden = false; tag.innerHTML = "<b></b><span></span>"; tag.firstChild.textContent = ST[i].name; tag.lastChild.textContent = ST[i].sub; tag.classList.remove("in"); void tag.offsetWidth; tag.classList.add("in"); } } else { tag.hidden = true; tagAt = -1; }
-  });
-  gl.addEventListener("pointerup", e => { const d = drag; drag = null; if (d && d.m < 7) { const i = cast(e); tag.hidden = true; tagAt = -1; if (i >= 0) { if (i + 1 !== active) goTo(i + 1); else ST[i].act(); } else if (onName()) { pinned = !short || (e.pointerType === "mouse" && !pinned); setShort(pinned); } } });
-  gl.addEventListener("pointercancel", () => { drag = null; }); gl.addEventListener("pointerleave", () => { hover = -1; tag.hidden = true; tagAt = -1; if (!pinned) setShort(false); });
+  }
+  gl.addEventListener("pointerup", e => { const d = drag; drag = null; moved = null; if (d && d.m < 7) { const i = cast(e); tag.hidden = true; tagAt = -1; if (i >= 0) { if (i + 1 !== active) goTo(i + 1); else ST[i].act(); } else if (onName()) { pinned = !short || (e.pointerType === "mouse" && !pinned); setShort(pinned); } } });
+  gl.addEventListener("pointercancel", () => { drag = null; }); gl.addEventListener("pointerleave", () => { moved = null; hover = -1; tag.hidden = true; tagAt = -1; if (!pinned) setShort(false); });
   if (hasG && !reduced && matchMedia("(hover: hover)").matches) $$(".solid,.arrow").forEach(b => { const qx = gsap.quickTo(b, "x", { duration: .5, ease: "power3.out" }), qy = gsap.quickTo(b, "y", { duration: .5, ease: "power3.out" }); b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .18); qy((e.clientY - r.top - r.height / 2) * .28); }); b.addEventListener("pointerleave", () => { qx(0); qy(0); }); });
 
   function paintMotion() { if (!mb) return; mb.textContent = (moving ? "Pause" : "Play") + (W < 560 ? "" : " motion"); mb.setAttribute("aria-pressed", String(!moving)); }
@@ -967,6 +975,8 @@ const PHOTOS = { "about": "", "trash-can": "", "bullet-train": "", "internship":
   function frame(t) {
     requestAnimationFrame(frame); const raw = Math.max(1, t - last); last = t; const dt = Math.min(.05, raw / 1000), dr = Math.min(.4, raw / 1000);
     if (document.hidden) return; if (lenis) lenis.raf(t);
+    if (sheet.open) return;   /* the hall is covered, so leave the whole machine to the page being read */
+    hoverCheck();
     lit += (1 - lit) * Math.min(1, dr * .9); const q = Math.round(p); show(Math.abs(p - q) < .3 ? q : -1); bar.style.transform = "scaleX(" + p / LAST + ")";
     const depth = clamp(p, 0, 1), end = clamp(p - LAST + 1, 0, 1), vis = Math.max(1 - depth * .82, end * .8);
     arches.forEach(a => { const wave = moving ? .86 + .14 * Math.sin(t * .0011 - a.i * .9) : 1; a.m.color.copy(a.c).multiplyScalar(a.k * clamp(lit * 2.1 - .25 - a.i * .16, .05, 1) * wave * (.16 + .84 * vis)); });
@@ -982,8 +992,8 @@ const PHOTOS = { "about": "", "trash-can": "", "bullet-train": "", "internship":
     ray.setFromCamera(mp.set(mouse.sx, mouse.sy), cam); follow.position.copy(cam.position).addScaledVector(ray.ray.direction, active === 0 ? 9 : 3.4); follow.intensity = moving ? (active === 0 ? 1.2 : .28) * lit : 0;
     ST.forEach((s, i) => { if (s.near > .01 || active === 0 || active > N_ST || active < 0) s.tick(dt, hover === i, active === i + 1); });
     if (moving) { dust.rotation.y += dt * .006; fin.uniforms.t.value = (t * .001) % 10; }
+    if (raw < 250 && ++seen > 90) { slow = slow * .96 + raw * .04; const low = slow > 30 ? .8 : 1; if (slow > 22 && pr > low) { pr = Math.max(low, pr - .25); slow = 16; seen = 0; size(); } } else if (!slow) slow = 16;
     comp.render();
-    if (raw < 250 && ++seen > 90) { slow = slow * .96 + raw * .04; if (slow > 30 && pr > .8) { pr = Math.max(.8, pr - .25); slow = 16; seen = 0; size(); } } else if (!slow) slow = 16;
   }
   size(); buildName(); size();
   document.fonts && document.fonts.load("400 60px 'Instrument Serif'").then(() => { letters.splice(0).forEach(l => { nameG.remove(l.mesh); l.mesh.geometry.dispose(); l.m.map.dispose(); l.m.dispose(); }); buildName(); }).catch(() => { });
@@ -994,6 +1004,8 @@ const PHOTOS = { "about": "", "trash-can": "", "bullet-train": "", "internship":
     go1(); go1(); const t = performance.now(); go1(); go1(); const ms = (performance.now() - t) / 2; window.__ms = ms;
     if (ms > 22) { pr = Math.min(pr, ms > 60 ? .8 : ms > 34 ? 1 : 1.4); if (ms > 60) bloom.enabled = false; size(); }
   })();
+  scene.traverse(o => { [].concat(o.material || []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture && !m[k].isRenderTargetTexture && m[k].image) renderer.initTexture(m[k]); }); });
+  renderer.compile(scene, cam); comp.render();
   root.classList.add("ready");
   requestAnimationFrame(t => { last = t; frame(t); });
   window.__t0 = performance.now(); window.__studio = { q: v => { pr = v; size(); slow = 16; seen = -1e6; }, goTo, ST, cam, lenis, info: () => ({ ms: window.__ms, pr, slow, p, active, W, H, stopH }) };
